@@ -35,7 +35,7 @@ const Order = () => {
       fetcher.load("/menu");
     }
   }, [fetcher]);
-  console.log(fetcher);
+  console.log(fetcher.data);
   return (
     <div className="space-y-8 px-4 py-6">
       <div className="flex items-center justify-between gap-2">
@@ -68,7 +68,7 @@ const Order = () => {
             key={item.pizzaId}
             isLoadingIngredients={fetcher.state === "loading"}
             ingredients={
-              fetcher?.data.find((ele) => ele.id === item.pizzaId)
+              fetcher?.data?.find((ele) => ele.id === item.pizzaId)
                 .ingredients ?? []
             }
           />
